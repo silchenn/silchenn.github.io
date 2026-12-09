@@ -230,6 +230,9 @@ collections:
   portfolio:
     output: true
     permalink: /:collection/:path/
+  portfolio_zh:
+    output: true
+    permalink: /zh/portfolio/:path/
   talks:
     output: true
     permalink: /:collection/:path/
@@ -282,6 +285,16 @@ defaults:
       author_profile: false
       share: false
       comment: true
+  # _portfolio_zh (Chinese translations of _portfolio)
+  - scope:
+      path: ""
+      type: portfolio_zh
+    values:
+      layout: single
+      author_profile: false
+      share: false
+      comment: true
+      lang: zh
   # _talks
   - scope:
       path: ""

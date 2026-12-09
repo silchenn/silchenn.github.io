@@ -1,21 +1,43 @@
 {% include base_path %}
+{% assign lang = page.lang | default: 'en' %}
+{% assign t = site.data.i18n[lang] %}
+
+{% comment %} Work out the URL of this page in the other language. {% endcomment %}
+{% if lang == 'zh' %}
+  {% assign alt_url = page.url | remove_first: '/zh' %}
+  {% assign alt_fallback = '/' %}
+{% else %}
+  {% assign alt_url = page.url | prepend: '/zh' %}
+  {% assign alt_fallback = '/zh/' %}
+{% endif %}
+{% assign alt_page = site.pages | where: 'url', alt_url | first %}
+{% unless alt_page %}{% assign alt_page = site.portfolio | where: 'url', alt_url | first %}{% endunless %}
+{% unless alt_page %}{% assign alt_page = site.portfolio_zh | where: 'url', alt_url | first %}{% endunless %}
+{% unless alt_page %}{% assign alt_url = alt_fallback %}{% endunless %}
+
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <a href="{{ base_path }}{% if lang == 'en' %}{{ page.url }}{% else %}{{ alt_url }}{% endif %}" lang="en" class="lang-switch__option{% if lang == 'en' %} is-active{% endif %}"{% if lang == 'en' %} aria-current="true"{% else %} title="{{ t.switch_label }}"{% endif %}>EN</a>
+        <a href="{{ base_path }}{% if lang == 'zh' %}{{ page.url }}{% else %}{{ alt_url }}{% endif %}" lang="zh-CN" class="lang-switch__option{% if lang == 'zh' %} is-active{% endif %}"{% if lang == 'zh' %} aria-current="true"{% else %} title="{{ t.switch_label }}"{% endif %}>中文</a>
+      </div>
       <nav id="site-nav" class="greedy-nav">
         <button><span class="navicon"></span></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
-            <a href="{{ base_path }}/">{{ site.title }}</a>
+          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == t.home_url or page.url == '/index.html' %}selected{% endif %}">
+            <a href="{{ base_path }}{{ t.home_url }}">{{ t.site_title }}</a>
           </li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
+              {% assign link_url = link.url %}
             {% else %}
               {% assign domain = base_path %}
+              {% if lang == 'zh' %}{% assign link_url = link.url | prepend: '/zh' %}{% else %}{% assign link_url = link.url %}{% endif %}
             {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+            <li class="masthead__menu-item {% if page.url contains link_url and link_url != '/' %}selected{% endif %}">
+              <a href="{{ domain }}{{ link_url }}">{% if lang == 'zh' and link.title_zh %}{{ link.title_zh }}{% else %}{{ link.title }}{% endif %}</a>
             </li>
           {% endfor %}
         </ul>

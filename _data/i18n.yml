@@ -1,0 +1,19 @@
+# Site-chrome strings for the English / Chinese versions.
+# Page content lives in _pages (English) / _pages/zh (Chinese) and
+# _portfolio (English) / _portfolio_zh (Chinese).
+en:
+  site_title: "Siyu | Cybersecurity"
+  home_url: "/"
+  bio: "Aspiring Cybersecurity Specialist"
+  location: "APAC (VN, JP, SG, MY)"
+  employer: "University of Michigan Alumni"
+  follow: "Follow"
+  switch_label: "切换到中文"
+zh:
+  site_title: "Siyu | 网络安全"
+  home_url: "/zh/"
+  bio: "立志成为网络安全专家"
+  location: "亚太地区（越南、日本、新加坡、马来西亚）"
+  employer: "密歇根大学校友"
+  follow: "关注"
+  switch_label: "Switch to English"
